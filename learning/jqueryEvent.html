@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+ <title>jQuery Click Event</title>
+</head>
+<body>
+ <div id="note">Hello, World!</div>
+ <button>Toggle</button>
+ <script src="lib/jquery.js"></script>
+ <script>
+ $("button").click( function () {
+ $("#note").slideToggle("slow");
+ });
+  $("button").dblclick( function () {
+ $("#note").slideToggle("fast");
+ });
+ $("#note").hover(function(){
+     $("#note").hide("slow");
+ },
+function(){
+     $("#note").show("slow");
+ });
+ </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Organizations Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .organization {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+        h2, h3 {
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            page-break-inside: auto; /* Important: allow table to break */
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        /* Repeat table header on each page */
+        thead {
+            display: table-header-group;
+        }
+        tbody {
+            display: table-row-group;
+        }
+        /* Additional print-specific styles for better page breaking */
+        @media print {
+            thead {
+                display: table-header-group;
+            }
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            td {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            .organization {
+                page-break-inside: auto; /* Allow breaking inside organization */
+            }
+            h3 {
+                page-break-after: avoid; /* Keep department name with table */
+            }
+            table {
+                page-break-before: avoid; /* Avoid page break before table if possible */
+                position: relative;
+            }
+            body {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="organizations">
+        {{#each Organizations}}
+        <div class="organization">
+            <h2>{{BranchName}}</h2>
+            <p><strong>Address:</strong> {{{Address}}}</p>
+            <p><strong>City:</strong> {{{City}}}</p>
+            <p><strong>Country:</strong> {{{Country}}}</p>
+            {{#each Departments}}
+            <h3>{{DepartmentName}}</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each Employees}}
+                    <tr>
+                        <td>{{EmployeeName}}</td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+            {{/each}}
+        </div>
+        {{/each}}
+    </div>
+</body>
+</html>

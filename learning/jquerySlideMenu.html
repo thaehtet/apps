@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Box</title>
+    <script src="jquery.js"></script>
+    <style>
+        .box{
+            width: 200px;
+            border: 1px solid grey;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .box h3 {
+            color: #fff;
+            background: #c22;
+            padding: 0.5em;
+            margin: 0;
+            cursor: pointer;
+        }
+        .box h3 span{
+            display: none;
+        }
+        .box h3.up {
+            color: #d99;
+
+        }
+        .box h3.up span{
+            display: inline;
+        }
+        .box a {
+            color: #900;
+        }
+
+    </style>
+ 
+</head>
+<body>
+    <div class="box">
+        <h3>Products <span>&raquo;</span></h3>
+        <ul>
+            <li><a href="#">Icon Pack</a></li>
+            <li><a href="#">Texture Set</a></li>
+            <li><a href="#">Design Template</a></li>
+        </ul>
+    </div>
+    <div class="box">
+        <h3>Services <span>&raquo;</span></h3>
+        <ul>
+            <li><a href="#">Icon Service</a></li>
+            <li><a href="#">Texture Set Service</a></li>
+            <li><a href="#">Design Template Service</a></li>
+        </ul>
+    </div>
+    <div class="box">
+        <h3>Connect <span>&raquo;</span></h3>
+        <ul>
+            <li><a href="#">Connect Pack</a></li>
+            <li><a href="#">Connect Texture Set</a></li>
+            <li><a href="#">Connect Design Template</a></li>
+        </ul>
+    </div>
+      <script>
+        $("h3").on("click",function(){
+            var parent = $(this).parent();
+            $("ul", parent).slideToggle("slow");
+            $(this).toggleClass("up");
+        });
+        
+       
+
+    </script>
+</body>
+</html>
